@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="DentalClinic.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:DentalClinic.App.Controls"
+    Title="Cole Dental"
+    FlyoutBehavior="Locked"
+    FlyoutWidth="248"
+    FlyoutBackgroundColor="{StaticResource Sidebar}">
+
+    <!-- One real ShellContent per module, hidden from Shell's default flyout list since the
+         visible nav UI is the hand-written Shell.FlyoutContent below. Navigation between them
+         uses Shell.Current.GoToAsync — reassigning a single ShellContent's Content after Shell
+         has already rendered it does NOT refresh the displayed page, so each route needs its
+         own ShellContent for GoToAsync to actually swap the visible page. -->
+    <FlyoutItem Title="Dashboard" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="DashboardContent" Route="dashboard" />
+    </FlyoutItem>
+    <FlyoutItem Title="Reservations" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="ReservationsContent" Route="reservations" />
+    </FlyoutItem>
+    <FlyoutItem Title="Patients" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="PatientsContent" Route="patients" />
+    </FlyoutItem>
+    <FlyoutItem Title="Treatments" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="TreatmentsContent" Route="treatments" />
+    </FlyoutItem>
+    <FlyoutItem Title="Staff" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="StaffContent" Route="staff" />
+    </FlyoutItem>
+    <FlyoutItem Title="Accounts" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="AccountsContent" Route="accounts" />
+    </FlyoutItem>
+    <FlyoutItem Title="Sales" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="SalesContent" Route="sales" />
+    </FlyoutItem>
+    <FlyoutItem Title="Purchases" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="PurchasesContent" Route="purchases" />
+    </FlyoutItem>
+    <FlyoutItem Title="Payment Method" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="PaymentMethodsContent" Route="paymentmethods" />
+    </FlyoutItem>
+    <FlyoutItem Title="Stocks" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="StocksContent" Route="stocks" />
+    </FlyoutItem>
+    <FlyoutItem Title="Peripherals" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="PeripheralsContent" Route="peripherals" />
+    </FlyoutItem>
+    <FlyoutItem Title="Report" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="ReportsContent" Route="reports" />
+    </FlyoutItem>
+    <FlyoutItem Title="Customer Support" Shell.FlyoutItemIsVisible="False">
+        <ShellContent x:Name="SupportContent" Route="support" />
+    </FlyoutItem>
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="18,24,18,8" Spacing="18">
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="14,12">
+                <Image Source="logo.png"
+                       HeightRequest="56"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Start" />
+            </Border>
+
+            <Border Background="{StaticResource SurfaceSoftBrush}"
+                    Stroke="{StaticResource BorderBrush}"
+                    StrokeShape="RoundRectangle 12" Padding="12,10">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="&#xE825;" Style="{StaticResource Icon}" FontSize="18" TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                    <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                        <Label Text="Cole Dental" FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource Ink}" />
+                        <Label Text="Main Branch" FontSize="11" TextColor="{StaticResource InkMuted}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutContent>
+        <ScrollView>
+            <VerticalStackLayout Padding="12,4" Spacing="2">
+
+                <!-- Dashboard (standalone) -->
+                <Border x:Name="Pill_dashboard" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_dashboard" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Dashboard" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="dashboard" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- CLINIC -->
+                <Label Text="CLINIC" Style="{StaticResource SectionLabel}" Margin="12,14,0,4" />
+
+                <Border x:Name="Pill_reservations" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_reservations" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE787;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Reservations" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="reservations" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_patients" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_patients" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE716;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Patients" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="patients" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_treatments" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_treatments" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xEB51;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Treatments" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="treatments" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_staff" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_staff" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Staff List" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="staff" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- FINANCE -->
+                <Label Text="FINANCE" Style="{StaticResource SectionLabel}" Margin="12,14,0,4" />
+
+                <Border x:Name="Pill_accounts" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_accounts" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE9F9;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Accounts" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="accounts" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_sales" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_sales" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xEC5B;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Sales" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="sales" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_purchases" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_purchases" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Purchases" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="purchases" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_paymentmethods" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_paymentmethods" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Payment Method" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="paymentmethods" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- PHYSICAL ASSET -->
+                <Label Text="PHYSICAL ASSET" Style="{StaticResource SectionLabel}" Margin="12,14,0,4" />
+
+                <Border x:Name="Pill_stocks" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_stocks" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Stocks" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="stocks" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_peripherals" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_peripherals" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE772;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Peripherals" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="peripherals" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="8,14" />
+
+                <!-- Standalone (bottom) -->
+                <Border x:Name="Pill_reports" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_reports" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Report" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="reports" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="Pill_support" Padding="12,10" StrokeThickness="0"
+                        BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" controls:CursorBehavior.Cursor="Hand">
+                    <Label x:Name="Text_support" FontSize="14" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="&#xE95B;" FontFamily="Segoe MDL2 Assets" />
+                                <Span Text="  Customer Support" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNavTapped" CommandParameter="support" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Shell.FlyoutContent>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="18,8,18,20" Spacing="12">
+            <BoxView HeightRequest="1" Color="{StaticResource Border}" />
+            <HorizontalStackLayout Spacing="10">
+                <Border WidthRequest="36" HeightRequest="36" Padding="0"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 18">
+                    <Label x:Name="AvatarLabel" FontSize="14" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                    <Label x:Name="UserNameLabel" FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Ink}" />
+                    <Label x:Name="UserRoleLabel" FontSize="11" TextColor="{StaticResource InkMuted}" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+            <Button Text="Sign out" Clicked="OnLogoutClicked"
+                    Style="{StaticResource GhostButton}" HeightRequest="40" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

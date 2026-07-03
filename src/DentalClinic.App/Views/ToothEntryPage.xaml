@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.ToothEntryPage"
+             Title="Record treatment"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid>
+        <Border MaximumWidthRequest="580" Padding="32,28" Margin="24"
+                HorizontalOptions="Center" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <Label x:Name="HeaderLabel" Style="{StaticResource PageTitle}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Date" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <DatePicker x:Name="DatePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Procedure" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="ProcedurePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Tooth surface" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="SurfacePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Condition after treatment" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="ConditionPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Notes" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}" Padding="12,6">
+                        <Editor x:Name="NotesEditor" HeightRequest="100" Placeholder="Clinical notes for this session…" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Save entry" Clicked="OnSaveClicked" WidthRequest="150" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked"
+                            Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

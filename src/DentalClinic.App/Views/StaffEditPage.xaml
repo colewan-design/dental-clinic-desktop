@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.StaffEditPage"
+             Title="Staff"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid>
+        <Border MaximumWidthRequest="640" Padding="32,28" Margin="24"
+                HorizontalOptions="Fill" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <Label x:Name="HeaderLabel" Style="{StaticResource PageTitle}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Username" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="UsernameEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Role" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="RolePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Full name" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="FullNameEntry" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="PasswordLabel" Text="Password" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="PasswordEntry" IsPassword="True" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout x:Name="ActiveRow" Spacing="10" IsVisible="False">
+                    <Label Text="Active" VerticalOptions="Center" />
+                    <Switch x:Name="ActiveSwitch" />
+                </HorizontalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Save" Clicked="OnSaveClicked" WidthRequest="130" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked" Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

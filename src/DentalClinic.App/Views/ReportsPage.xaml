@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.ReportsPage"
+             Title="Report"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Report" Style="{StaticResource PageTitle}" />
+                <Label Text="Revenue and treatment analytics." Style="{StaticResource Muted}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <Border Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Revenue by month" Style="{StaticResource CardTitle}" />
+                        <GraphicsView x:Name="RevenueChart" HeightRequest="200" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="New patients by month" Style="{StaticResource CardTitle}" />
+                        <GraphicsView x:Name="PatientsChart" HeightRequest="200" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <Border Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Revenue by category" Style="{StaticResource CardTitle}" />
+                        <GraphicsView x:Name="CategoryChart" HeightRequest="160" />
+                        <FlexLayout x:Name="CategoryLegend" Wrap="Wrap" JustifyContent="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="18">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Top treatments" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End">
+                                <Label Text="COMPLETION RATE" Style="{StaticResource SectionLabel}" HorizontalTextAlignment="End" />
+                                <Label x:Name="CompletionRateLabel" FontSize="18" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout x:Name="TopTreatmentsList" Spacing="10" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

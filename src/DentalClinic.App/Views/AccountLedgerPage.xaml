@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:DentalClinic.App.Views"
+             x:Class="DentalClinic.App.Views.AccountLedgerPage"
+             Title="Ledger"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid>
+        <Border MaximumWidthRequest="640" Padding="32,28" Margin="24"
+                HorizontalOptions="Center" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="HeaderLabel" Style="{StaticResource PageTitle}" />
+                        <Label Text="Invoice and payment history." Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="1" HorizontalOptions="End">
+                        <Label Text="Balance" FontSize="12" TextColor="{StaticResource InkMuted}" HorizontalTextAlignment="End" />
+                        <Label x:Name="BalanceLabel" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="End" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <CollectionView x:Name="List" HeightRequest="420">
+                    <CollectionView.EmptyView>
+                        <Label Text="No billing activity yet." Style="{StaticResource Muted}" HorizontalOptions="Center" Margin="0,40,0,0" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="views:LedgerRowItem">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Padding="0,8" ColumnSpacing="10">
+                                <BoxView WidthRequest="3" Color="{Binding MarkerColor}" CornerRadius="2" VerticalOptions="Fill" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                    <Label Text="{Binding Dto.Description}" FontSize="14" TextColor="{StaticResource Ink}" />
+                                    <Label Text="{Binding DateText}" FontSize="11" TextColor="{StaticResource InkMuted}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding AmountText}" FontSize="14" FontAttributes="Bold"
+                                       TextColor="{Binding MarkerColor}" VerticalOptions="Center" WidthRequest="90" HorizontalTextAlignment="End" />
+                                <Label Grid.Column="3" Text="{Binding RunningBalanceText}" FontSize="12"
+                                       TextColor="{StaticResource InkMuted}" VerticalOptions="Center" WidthRequest="80" HorizontalTextAlignment="End" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button Text="Close" Clicked="OnCloseClicked" Style="{StaticResource GhostButton}" WidthRequest="120" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

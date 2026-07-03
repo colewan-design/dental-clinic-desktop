@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.SupportTicketEditPage"
+             Title="Support ticket"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <ScrollView>
+        <Border MaximumWidthRequest="640" Padding="32,28" Margin="24"
+                HorizontalOptions="Fill" VerticalOptions="Start">
+            <VerticalStackLayout Spacing="16">
+                <Label x:Name="HeaderLabel" Style="{StaticResource PageTitle}" />
+
+                <!-- Create mode -->
+                <VerticalStackLayout x:Name="CreateSection" Spacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Subject" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="SubjectEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Description" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}" Padding="12,6">
+                            <Editor x:Name="DescriptionEditor" HeightRequest="90" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Priority" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Picker x:Name="PriorityPicker" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Related patient (optional)" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource Field}">
+                                <Picker x:Name="PatientPicker" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Manage mode -->
+                <VerticalStackLayout x:Name="ManageSection" Spacing="10" IsVisible="False">
+                    <Label x:Name="DescriptionLabel" FontSize="13" TextColor="{StaticResource InkSoft}" />
+                    <Label x:Name="MetaLabel" Style="{StaticResource Muted}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Status" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="StatusPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Assigned to" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="AssigneePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Save" Clicked="OnSaveClicked" WidthRequest="130" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked" Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentPage>

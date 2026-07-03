@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:DentalClinic.App.Controls"
+             x:Class="DentalClinic.App.Views.InvoiceEditPage"
+             Title="New invoice"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <ScrollView>
+        <Border MaximumWidthRequest="760" Padding="32,28" Margin="24"
+                HorizontalOptions="Fill" VerticalOptions="Start">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="New invoice" Style="{StaticResource PageTitle}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Patient" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="PatientPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Due date" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <DatePicker x:Name="DueDatePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Notes" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="NotesEntry" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="0,4" />
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Line items" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" HeightRequest="36" Background="{StaticResource SurfaceBrush}"
+                            Stroke="{StaticResource BorderBrush}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="14,0" controls:CursorBehavior.Cursor="Hand">
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="&#xE710;" Style="{StaticResource Icon}" FontSize="13" TextColor="{StaticResource InkSoft}" VerticalOptions="Center" />
+                            <Label Text="Add line" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource InkSoft}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAddLineClicked" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout x:Name="LineItemsContainer" Spacing="10" />
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Total" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Ink}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="TotalLabel" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                </Grid>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Create Invoice" Clicked="OnSaveClicked" WidthRequest="160" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked" Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:DentalClinic.App.Controls"
+             xmlns:views="clr-namespace:DentalClinic.App.Views"
+             x:Class="DentalClinic.App.Views.PatientDetailPage"
+             Title="Patient"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid RowDefinitions="Auto,*" Padding="24,20" RowSpacing="16">
+
+        <!-- Patient header -->
+        <Border Padding="20,16">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                <Border WidthRequest="60" HeightRequest="60" Padding="0"
+                        BackgroundColor="{StaticResource PrimarySoft}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 30"
+                        VerticalOptions="Center">
+                    <Label Text="&#xEA8C;" Style="{StaticResource Icon}" FontSize="26" TextColor="{StaticResource Primary}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                    <Label x:Name="NameLabel" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource Ink}" />
+                    <HorizontalStackLayout Spacing="18">
+                        <Label x:Name="MetaLabel" FontSize="13" TextColor="{StaticResource InkMuted}" />
+                        <Label x:Name="InsuranceLabel" FontSize="13" TextColor="{StaticResource InkMuted}" />
+                    </HorizontalStackLayout>
+                    <Border x:Name="AllergyBadge"
+                            BackgroundColor="{StaticResource DangerSoft}"
+                            Stroke="{StaticResource DangerSoft}"
+                            StrokeShape="RoundRectangle 8" Padding="10,5"
+                            HorizontalOptions="Start" Margin="0,4,0,0" IsVisible="False">
+                        <Label x:Name="AllergyLabel" FontSize="12" TextColor="{StaticResource Danger}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border Grid.Column="2" VerticalOptions="Center" Background="{StaticResource SurfaceBrush}"
+                        Stroke="{StaticResource BorderBrush}" StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="18,12" controls:CursorBehavior.Cursor="Hand">
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="&#xE70F;" Style="{StaticResource Icon}" FontSize="14" TextColor="{StaticResource InkSoft}" VerticalOptions="Center" />
+                        <Label Text="Edit patient" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource InkSoft}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnEditPatientClicked" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Odontogram + tooth history panel -->
+        <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="16">
+
+            <Border Padding="18">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <Label Text="Odontogram" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="FDI  ·  Universal" FontSize="12"
+                               TextColor="{StaticResource InkMuted}" VerticalOptions="Center" Margin="0,0,8,0" />
+                        <Switch Grid.Column="2" x:Name="NotationSwitch" Toggled="OnNotationToggled" VerticalOptions="Center" />
+                    </Grid>
+
+                    <GraphicsView x:Name="OdontogramView"
+                                  Grid.Row="1"
+                                  MinimumHeightRequest="320">
+                        <GraphicsView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnOdontogramTapped" />
+                        </GraphicsView.GestureRecognizers>
+                    </GraphicsView>
+
+                    <FlexLayout x:Name="Legend" Grid.Row="2" Wrap="Wrap" JustifyContent="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Tooth details / history timeline -->
+            <Border Grid.Column="1" Padding="18">
+                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+                    <Label x:Name="ToothTitleLabel" Text="Select a tooth"
+                           Style="{StaticResource CardTitle}" />
+                    <Label x:Name="ToothConditionLabel" Grid.Row="1" FontSize="13"
+                           TextColor="{StaticResource InkMuted}" />
+
+                    <CollectionView x:Name="HistoryList" Grid.Row="2" Margin="0,8,0,0">
+                        <CollectionView.EmptyView>
+                            <Label x:Name="HistoryEmptyLabel"
+                                   Text="Click a tooth on the chart to see its treatment history."
+                                   Style="{StaticResource Muted}" Margin="0,20,0,0" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="views:ToothHistoryItem">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,4">
+                                    <BoxView WidthRequest="3" Color="{StaticResource Primary}"
+                                             CornerRadius="2" VerticalOptions="Fill" />
+                                    <Border Grid.Column="1" Background="{StaticResource SurfaceSoftBrush}"
+                                            Stroke="{StaticResource BorderBrush}"
+                                            StrokeShape="RoundRectangle 10" Padding="14,10">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Label Text="{Binding Title}" FontSize="14" FontAttributes="Bold"
+                                                       TextColor="{StaticResource Ink}" />
+                                                <Label Grid.Column="1" Text="{Binding DateText}" FontSize="12"
+                                                       TextColor="{StaticResource InkMuted}" />
+                                            </Grid>
+                                            <Label Text="{Binding Subtitle}" FontSize="12"
+                                                   TextColor="{StaticResource InkSoft}" />
+                                            <Label Text="{Binding Notes}" FontSize="12"
+                                                   TextColor="{StaticResource InkSoft}"
+                                                   IsVisible="{Binding HasNotes}" LineBreakMode="WordWrap" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Border x:Name="AddEntryButton" Grid.Row="3" StrokeThickness="0"
+                            Background="{StaticResource PrimaryBrush}" StrokeShape="RoundRectangle 10"
+                            Padding="18,12" IsVisible="False" Margin="0,8,0,0" controls:CursorBehavior.Cursor="Hand">
+                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                            <Label Text="&#xE710;" Style="{StaticResource Icon}" FontSize="14" TextColor="White" VerticalOptions="Center" />
+                            <Label Text="Record treatment for this tooth" FontSize="14" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAddEntryClicked" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

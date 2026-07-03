@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.AppointmentEditPage"
+             Title="New appointment"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid>
+        <Border MaximumWidthRequest="640" Padding="32,28" Margin="24"
+                HorizontalOptions="Fill" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="New appointment" Style="{StaticResource PageTitle}" />
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Patient" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="PatientPicker" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Dentist" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Picker x:Name="DentistPicker" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Date" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <DatePicker x:Name="DatePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Start time" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <TimePicker x:Name="StartTimePicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="6">
+                        <Label Text="Duration" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Picker x:Name="DurationPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Reason" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="ReasonEntry" Placeholder="e.g. Cleaning, follow-up…" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Book" Clicked="OnSaveClicked" WidthRequest="150" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked"
+                            Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

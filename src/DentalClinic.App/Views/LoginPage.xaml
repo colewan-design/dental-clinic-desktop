@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.LoginPage"
+             Title="Sign in"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid ColumnDefinitions="1.05*,1*">
+
+        <!-- Brand panel -->
+        <Grid BackgroundColor="{StaticResource Primary}" Padding="56,0">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="24">
+                <Border BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="22,18"
+                        MaximumWidthRequest="360">
+                    <Image Source="logo.png"
+                           HeightRequest="120"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Start" />
+                </Border>
+
+                <Label FontSize="42" FontAttributes="Bold" LineHeight="1.1" TextColor="White">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Exceptional&#10;" />
+                            <Span Text="Dental " TextColor="{StaticResource Accent}" />
+                            <Span Text="Care" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label Text="Manage patients, appointments, and every tooth's treatment history - all in one clean workspace."
+                       FontSize="15" TextColor="#D6D9FA" MaximumWidthRequest="380" LineHeight="1.4" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Sign-in form -->
+        <Grid Grid.Column="1" Padding="40">
+            <VerticalStackLayout Spacing="6" VerticalOptions="Center" WidthRequest="340"
+                                 HorizontalOptions="Center">
+                <Label Text="Welcome back" FontSize="26" FontAttributes="Bold"
+                       TextColor="{StaticResource Ink}" />
+                <Label Text="Sign in to continue to your clinic dashboard."
+                       Style="{StaticResource Muted}" Margin="0,0,0,14" />
+
+                <Label Text="USERNAME" Style="{StaticResource SectionLabel}" Margin="0,4,0,0" />
+                <Border Style="{StaticResource Field}">
+                    <Entry x:Name="UsernameEntry" Placeholder="Enter your username" ReturnType="Next" />
+                </Border>
+
+                <Label Text="PASSWORD" Style="{StaticResource SectionLabel}" Margin="0,8,0,0" />
+                <Border Style="{StaticResource Field}">
+                    <Entry x:Name="PasswordEntry" Placeholder="Enter your password"
+                           IsPassword="True" ReturnType="Go" Completed="OnLoginClicked" />
+                </Border>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}"
+                       FontSize="13" IsVisible="False" Margin="0,6,0,0" />
+
+                <Button x:Name="LoginButton" Text="Sign in" Clicked="OnLoginClicked"
+                        HeightRequest="48" Margin="0,12,0,0" />
+
+                <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" />
+
+                <Border Background="{StaticResource SurfaceSoftBrush}"
+                        Stroke="{StaticResource BorderBrush}" StrokeShape="RoundRectangle 10"
+                        Padding="14,10" Margin="0,18,0,0">
+                    <Label FontSize="12" TextColor="{StaticResource InkSoft}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Demo accounts&#10;" FontAttributes="Bold" />
+                                <Span Text="dcruz / dentist123  |  reception / reception123" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

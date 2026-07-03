@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ============================================================
+         Dental Clinic design tokens (Zendenta-inspired)
+         Indigo primary · light canvas · clean white cards
+         ============================================================ -->
+
+    <!-- Brand / primary -->
+    <Color x:Key="Primary">#4E5BE6</Color>
+    <Color x:Key="PrimaryHover">#3E4BD1</Color>
+    <Color x:Key="PrimaryDark">#3B47C4</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="PrimarySoft">#EEF0FF</Color>
+    <Color x:Key="Secondary">#DFD8F7</Color>
+    <Color x:Key="SecondaryDarkText">#9880e5</Color>
+    <Color x:Key="Tertiary">#2B0B98</Color>
+
+    <!-- Accent (from landing page) -->
+    <Color x:Key="Accent">#17C964</Color>
+    <Color x:Key="AccentSoft">#E7FBEF</Color>
+
+    <!-- Surfaces -->
+    <Color x:Key="Canvas">#F4F5FA</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceSoft">#F7F8FC</Color>
+    <Color x:Key="Sidebar">#FFFFFF</Color>
+    <Color x:Key="Border">#E9EBF3</Color>
+
+    <!-- Ink (text) -->
+    <Color x:Key="Ink">#1B2437</Color>
+    <Color x:Key="InkSoft">#5A6478</Color>
+    <Color x:Key="InkMuted">#98A0B3</Color>
+
+    <!-- Status -->
+    <Color x:Key="Success">#12B76A</Color>
+    <Color x:Key="SuccessSoft">#E7F7EF</Color>
+    <Color x:Key="Warning">#F79009</Color>
+    <Color x:Key="WarningSoft">#FEF4E6</Color>
+    <Color x:Key="Danger">#F04438</Color>
+    <Color x:Key="DangerSoft">#FDECEB</Color>
+
+    <!-- Base -->
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="Magenta">#4E5BE6</Color>
+    <Color x:Key="MidnightBlue">#1B2437</Color>
+    <Color x:Key="OffBlack">#12151C</Color>
+
+    <Color x:Key="Gray100">#F0F1F5</Color>
+    <Color x:Key="Gray200">#E9EBF3</Color>
+    <Color x:Key="Gray300">#CBD1DE</Color>
+    <Color x:Key="Gray400">#98A0B3</Color>
+    <Color x:Key="Gray500">#6E7686</Color>
+    <Color x:Key="Gray600">#5A6478</Color>
+    <Color x:Key="Gray900">#1B2437</Color>
+    <Color x:Key="Gray950">#12151C</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="{StaticResource PrimarySoft}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+
+    <SolidColorBrush x:Key="CanvasBrush" Color="{StaticResource Canvas}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource Surface}"/>
+    <SolidColorBrush x:Key="SurfaceSoftBrush" Color="{StaticResource SurfaceSoft}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource Border}"/>
+
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}"/>
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoft}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoft}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource Danger}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoft}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+</ResourceDictionary>

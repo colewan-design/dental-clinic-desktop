@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:DentalClinic.App.Controls"
+             xmlns:views="clr-namespace:DentalClinic.App.Views"
+             x:Class="DentalClinic.App.Views.AppointmentsPage"
+             Title="Reservations"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24,20" RowSpacing="16">
+
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="Reservations" Style="{StaticResource PageTitle}" />
+                <Label Text="Today's schedule and upcoming visits." Style="{StaticResource Muted}" />
+            </VerticalStackLayout>
+            <Border Grid.Column="1" VerticalOptions="Center" StrokeThickness="0"
+                    Background="{StaticResource PrimaryBrush}" StrokeShape="RoundRectangle 10" Padding="18,12" controls:CursorBehavior.Cursor="Hand">
+                <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="&#xE710;" Style="{StaticResource Icon}" FontSize="14" TextColor="White" VerticalOptions="Center" />
+                    <Label Text="New appointment" FontSize="14" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddClicked" />
+                </Border.GestureRecognizers>
+            </Border>
+        </Grid>
+
+        <!-- Day selector -->
+        <HorizontalStackLayout Grid.Row="1" Spacing="12">
+            <Border Style="{StaticResource Field}" VerticalOptions="Center">
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="&#xE787;" Style="{StaticResource Icon}" FontSize="14" TextColor="{StaticResource InkSoft}" VerticalOptions="Center" />
+                    <DatePicker x:Name="DayPicker" DateSelected="OnDaySelected" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+            <Button x:Name="TodayButton" Text="Today" Clicked="OnTodayClicked"
+                    Style="{StaticResource GhostButton}" HeightRequest="44" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- List -->
+        <CollectionView x:Name="AppointmentList" Grid.Row="2">
+            <CollectionView.EmptyView>
+                <Label Text="No appointments for this day."
+                       Style="{StaticResource Muted}" HorizontalOptions="Center" Margin="0,40,0,0" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="views:AppointmentItem">
+                    <Border Padding="0" Margin="0,4">
+                        <Grid ColumnDefinitions="4,120,*,Auto" ColumnSpacing="14">
+                            <BoxView Color="{Binding StatusColor}" VerticalOptions="Fill" />
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center"
+                                                 Padding="12,14,0,14">
+                                <Label Text="{Binding TimeText}" FontSize="14" FontAttributes="Bold"
+                                       TextColor="{StaticResource Ink}" />
+                                <Border BackgroundColor="{Binding StatusSoft}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 6" Padding="8,3" HorizontalOptions="Start">
+                                    <Label Text="{Binding StatusText}" FontSize="11" FontAttributes="Bold"
+                                           TextColor="{Binding StatusColor}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center"
+                                                 Padding="0,14">
+                                <Label Text="{Binding PatientName}" FontSize="15" FontAttributes="Bold"
+                                       TextColor="{StaticResource Ink}" />
+                                <Label Text="{Binding Detail}" FontSize="12"
+                                       TextColor="{StaticResource InkMuted}" />
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="3" Spacing="8" VerticalOptions="Center"
+                                                   Padding="0,0,16,0">
+                                <Button Text="Done" Clicked="OnCompleteClicked" CommandParameter="{Binding .}"
+                                        IsVisible="{Binding IsScheduled}"
+                                        BackgroundColor="{StaticResource SuccessSoft}"
+                                        TextColor="{StaticResource Success}" CornerRadius="8"
+                                        HeightRequest="36" Padding="14,0" />
+                                <Button Text="Cancel" Clicked="OnCancelApptClicked" CommandParameter="{Binding .}"
+                                        IsVisible="{Binding IsScheduled}"
+                                        BackgroundColor="{StaticResource DangerSoft}"
+                                        TextColor="{StaticResource Danger}" CornerRadius="8"
+                                        HeightRequest="36" Padding="14,0" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

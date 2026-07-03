@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.StockAdjustPage"
+             Title="Adjust stock"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <Grid>
+        <Border MaximumWidthRequest="480" Padding="32,28" Margin="24"
+                HorizontalOptions="Center" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <Label x:Name="HeaderLabel" Style="{StaticResource PageTitle}" />
+                <Label x:Name="CurrentQtyLabel" Style="{StaticResource Muted}" />
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Quantity change (use a negative number to remove stock)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="ChangeEntry" Keyboard="Numeric" Placeholder="e.g. 20 or -5" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Label x:Name="PreviewLabel" FontSize="13" TextColor="{StaticResource InkSoft}" />
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Reason" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="ReasonEntry" Placeholder="e.g. Restock delivery, used in procedure" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Save" Clicked="OnSaveClicked" WidthRequest="130" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked" Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DentalClinic.Api/DentalClinic.Api.csproj" />
+    <Project Path="src/DentalClinic.App/DentalClinic.App.csproj" />
+    <Project Path="src/DentalClinic.Shared/DentalClinic.Shared.csproj" />
+  </Folder>
+</Solution>

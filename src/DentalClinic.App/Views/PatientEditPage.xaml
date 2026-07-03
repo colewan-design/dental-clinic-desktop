@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DentalClinic.App.Views.PatientEditPage"
+             Title="Patient"
+             BackgroundColor="{StaticResource Canvas}">
+
+    <ScrollView>
+        <Border MaximumWidthRequest="660" Padding="32,28" Margin="24"
+                HorizontalOptions="Fill" VerticalOptions="Start">
+            <VerticalStackLayout Spacing="16">
+                <Label x:Name="HeaderLabel" Text="New patient" Style="{StaticResource PageTitle}" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="14">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="First name *" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="FirstNameEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Last name *" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="LastNameEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Spacing="6">
+                        <Label Text="Date of birth" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <DatePicker x:Name="DobPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
+                        <Label Text="Phone" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="PhoneEntry" Keyboard="Telephone" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Email" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="EmailEntry" Keyboard="Email" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Address" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="AddressEntry" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Allergies" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}">
+                        <Entry x:Name="AllergiesEntry" Placeholder="e.g. Penicillin, latex" />
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Medical notes" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource Field}" Padding="12,6">
+                        <Editor x:Name="MedicalNotesEditor" HeightRequest="80" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Insurance provider" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="InsuranceProviderEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Insurance number" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource Field}">
+                            <Entry x:Name="InsuranceNumberEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label x:Name="ErrorLabel" TextColor="{StaticResource Danger}" FontSize="13" IsVisible="False" />
+
+                <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                    <Button Text="Save" Clicked="OnSaveClicked" WidthRequest="130" />
+                    <Button Text="Cancel" Clicked="OnCancelClicked"
+                            Style="{StaticResource GhostButton}" WidthRequest="120" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentPage>
