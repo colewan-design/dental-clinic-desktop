@@ -1,6 +1,7 @@
 using DentalClinic.App.Controls;
 using DentalClinic.App.Services;
 using DentalClinic.Shared;
+using Microsoft.Maui.Controls.Shapes;
 
 namespace DentalClinic.App.Views;
 
@@ -40,12 +41,38 @@ public partial class PatientDetailPage : ContentPage
         {
             _patient = await _api.GetPatientAsync(_patientId);
             var records = await _api.GetToothChartAsync(_patientId);
+            var appointments = await _api.GetAppointmentsAsync(patientId: _patientId, take: 250);
             _chart = records.ToDictionary(r => r.ToothNumber);
 
             NameLabel.Text = _patient.FullName;
-            MetaLabel.Text = $"{_patient.Age} yrs · DOB {_patient.DateOfBirth:MMM d, yyyy} · {_patient.Phone}";
+            AvatarLabel.Text = GetInitials(_patient.FullName);
+            MetaLabel.Text = $"{_patient.Age} yrs · DOB {_patient.DateOfBirth:MMM d, yyyy}";
             InsuranceLabel.Text = string.IsNullOrWhiteSpace(_patient.InsuranceProvider)
-                ? "" : $"{_patient.InsuranceProvider} {_patient.InsuranceNumber}";
+                ? "No insurance on file"
+                : $"{_patient.InsuranceProvider} {_patient.InsuranceNumber}".Trim();
+            PhoneValueLabel.Text = string.IsNullOrWhiteSpace(_patient.Phone) ? "No phone saved" : _patient.Phone;
+
+            var lastVisit = appointments
+                .Where(a => a.Status == AppointmentStatus.Completed)
+                .OrderByDescending(a => a.Start)
+                .FirstOrDefault();
+            var nextVisit = appointments
+                .Where(a => a.Status == AppointmentStatus.Scheduled && a.Start >= DateTime.Now)
+                .OrderBy(a => a.Start)
+                .FirstOrDefault();
+            var provider = lastVisit?.DentistName ?? appointments
+                .OrderByDescending(a => a.Start)
+                .Select(a => a.DentistName)
+                .FirstOrDefault();
+
+            ProviderLabel.Text = string.IsNullOrWhiteSpace(provider) ? "Unassigned" : provider;
+            CoverageLabel.Text = string.IsNullOrWhiteSpace(_patient.InsuranceProvider) ? "No insurance" : _patient.InsuranceProvider!;
+            CoverageHintLabel.Text = string.IsNullOrWhiteSpace(_patient.InsuranceNumber)
+                ? "Plan details unavailable"
+                : $"Policy {_patient.InsuranceNumber}";
+            LastVisitLabel.Text = lastVisit?.Start.ToString("MMM d, yyyy") ?? "No visit yet";
+            NextVisitLabel.Text = nextVisit?.Start.ToString("MMM d, yyyy") ?? "Set date";
+
             bool hasAllergies = !string.IsNullOrWhiteSpace(_patient.Allergies) &&
                                 !_patient.Allergies.Equals("none known", StringComparison.OrdinalIgnoreCase);
             AllergyBadge.IsVisible = hasAllergies;
@@ -87,7 +114,7 @@ public partial class PatientDetailPage : ContentPage
         string number = NotationSwitch.IsToggled
             ? $"#{ToothNotation.FdiToUniversal(fdi)} (Universal)"
             : $"#{fdi} (FDI)";
-        ToothTitleLabel.Text = $"Tooth {number} — {ToothNotation.ToothName(fdi)}";
+        ToothTitleLabel.Text = $"Tooth {number} - {ToothNotation.ToothName(fdi)}";
 
         var record = _chart.GetValueOrDefault(fdi);
         var condition = record?.Condition ?? ToothCondition.Healthy;
@@ -104,7 +131,7 @@ public partial class PatientDetailPage : ContentPage
             HistoryList.ItemsSource = history.Select(h => new ToothHistoryItem(
                 Title: h.Procedure + (h.Surface == ToothSurface.None ? "" : $" · {h.Surface}"),
                 DateText: h.Date.ToString("MMM d, yyyy"),
-                Subtitle: $"{h.DentistName} → {ConditionStyle.Label(h.ConditionAfter)}",
+                Subtitle: $"{h.DentistName} -> {ConditionStyle.Label(h.ConditionAfter)}",
                 Notes: h.Notes)).ToList();
         }
         catch (ApiException ex)
@@ -143,17 +170,44 @@ public partial class PatientDetailPage : ContentPage
         {
             var swatch = new BoxView
             {
-                Color = ConditionStyle.FillColor(condition),
-                WidthRequest = 12, HeightRequest = 12, CornerRadius = 3,
+                Color = ConditionStyle.AccentColor(condition),
+                WidthRequest = 10,
+                HeightRequest = 10,
+                CornerRadius = 5,
                 VerticalOptions = LayoutOptions.Center
             };
             var label = new Label
             {
                 Text = ConditionStyle.Label(condition),
-                FontSize = 11, TextColor = Color.FromArgb("#98A0B3"),
-                VerticalOptions = LayoutOptions.Center, Margin = new Thickness(4, 0, 12, 0)
+                FontSize = 11,
+                TextColor = Color.FromArgb("#5A6478"),
+                VerticalOptions = LayoutOptions.Center,
+                Margin = new Thickness(6, 0, 0, 0)
             };
-            Legend.Children.Add(new HorizontalStackLayout { Children = { swatch, label } });
+            Legend.Children.Add(new Border
+            {
+                StrokeThickness = 0,
+                Background = new SolidColorBrush(ConditionStyle.FillColor(condition)),
+                StrokeShape = new RoundRectangle { CornerRadius = 999 },
+                Padding = new Thickness(10, 6),
+                Margin = new Thickness(0, 0, 8, 8),
+                Content = new HorizontalStackLayout
+                {
+                    Spacing = 0,
+                    Children = { swatch, label }
+                }
+            });
         }
+    }
+
+    private static string GetInitials(string fullName)
+    {
+        var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "?",
+            1 => parts[0][..1].ToUpperInvariant(),
+            _ => string.Concat(parts[0][0], parts[^1][0]).ToUpperInvariant()
+        };
     }
 }
