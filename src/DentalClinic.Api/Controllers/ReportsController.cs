@@ -16,49 +16,58 @@ public class ReportsController(ClinicDbContext db) : ControllerBase
     public async Task<ActionResult<ReportsDto>> Summary()
     {
         var sixMonthsAgo = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-5);
+        var windowEnd = sixMonthsAgo.AddMonths(6);
 
         // Revenue by month, last 6 months (from recorded payments).
         var payments = await db.Payments.AsNoTracking()
-            .Where(p => p.Date >= sixMonthsAgo)
-            .Select(p => new { p.Date, p.Amount })
+            .Where(p => p.Date >= sixMonthsAgo && p.Date < windowEnd)
+            .GroupBy(p => new { p.Date.Year, p.Date.Month })
+            .Select(g => new { g.Key.Year, g.Key.Month, Revenue = g.Sum(p => p.Amount) })
             .ToListAsync();
         var revenueByMonth = Enumerable.Range(0, 6)
             .Select(offset => sixMonthsAgo.AddMonths(offset))
             .Select(month => new MonthlyRevenueDto
             {
                 Month = month.ToString("MMM yyyy"),
-                Revenue = payments.Where(p => p.Date.Year == month.Year && p.Date.Month == month.Month).Sum(p => p.Amount)
+                Revenue = payments
+                    .Where(p => p.Year == month.Year && p.Month == month.Month)
+                    .Select(p => p.Revenue)
+                    .SingleOrDefault()
             })
             .ToList();
 
         // Revenue by treatment category (billed line-item totals).
-        var lineItems = await db.InvoiceLineItems.AsNoTracking()
-            .Where(l => l.TreatmentTypeId != null)
-            .Select(l => new { l.TreatmentType!.Category, l.TreatmentType.Name, LineTotal = l.UnitPrice * l.Quantity })
+        var revenueByCategory = await db.InvoiceLineItems.AsNoTracking()
+            .Where(l => l.TreatmentTypeId != null && l.Invoice.IssuedDate >= sixMonthsAgo && l.Invoice.IssuedDate < windowEnd)
+            .GroupBy(l => l.TreatmentType!.Category)
+            .Select(g => new CategoryRevenueDto { Category = g.Key, Revenue = g.Sum(l => l.UnitPrice * l.Quantity) })
             .ToListAsync();
-        var revenueByCategory = lineItems
-            .GroupBy(l => l.Category)
-            .Select(g => new CategoryRevenueDto { Category = g.Key, Revenue = g.Sum(x => x.LineTotal) })
-            .ToList();
 
-        var topTreatments = lineItems
-            .GroupBy(l => l.Name)
+        var topTreatments = await db.InvoiceLineItems.AsNoTracking()
+            .Where(l => l.TreatmentTypeId != null && l.Invoice.IssuedDate >= sixMonthsAgo && l.Invoice.IssuedDate < windowEnd)
+            .GroupBy(l => l.TreatmentType!.Name)
             .Select(g => new TreatmentCountDto { TreatmentName = g.Key, Count = g.Count() })
             .OrderByDescending(t => t.Count)
             .Take(5)
-            .ToList();
+            .ToListAsync();
 
         // New patients by month, approximated by each patient's earliest appointment.
         var firstVisits = await db.Appointments.AsNoTracking()
             .GroupBy(a => a.PatientId)
             .Select(g => g.Min(a => a.Start))
+            .Where(d => d >= sixMonthsAgo && d < windowEnd)
+            .GroupBy(d => new { d.Year, d.Month })
+            .Select(g => new { g.Key.Year, g.Key.Month, Count = g.Count() })
             .ToListAsync();
         var newPatientsByMonth = Enumerable.Range(0, 6)
             .Select(offset => sixMonthsAgo.AddMonths(offset))
             .Select(month => new MonthlyCountDto
             {
                 Month = month.ToString("MMM yyyy"),
-                Count = firstVisits.Count(d => d.Year == month.Year && d.Month == month.Month)
+                Count = firstVisits
+                    .Where(d => d.Year == month.Year && d.Month == month.Month)
+                    .Select(d => d.Count)
+                    .SingleOrDefault()
             })
             .ToList();
 

@@ -44,8 +44,13 @@ public class ApiClient
 
     // ---------- Patients ----------
 
-    public Task<List<PatientDto>> SearchPatientsAsync(string? query = null) =>
-        GetAsync<List<PatientDto>>($"api/patients?q={Uri.EscapeDataString(query ?? "")}");
+    public Task<List<PatientDto>> SearchPatientsAsync(string? query = null, int skip = 0, int? take = null)
+    {
+        var parts = new List<string> { $"q={Uri.EscapeDataString(query ?? "")}" };
+        if (skip > 0) parts.Add($"skip={skip}");
+        if (take is not null) parts.Add($"take={take}");
+        return GetAsync<List<PatientDto>>($"api/patients?{string.Join("&", parts)}");
+    }
 
     public Task<PatientDto> GetPatientAsync(int id) =>
         GetAsync<PatientDto>($"api/patients/{id}");
@@ -74,12 +79,19 @@ public class ApiClient
 
     // ---------- Appointments ----------
 
-    public Task<List<AppointmentDto>> GetAppointmentsAsync(DateTime? from = null, DateTime? to = null, int? patientId = null)
+    public Task<List<AppointmentDto>> GetAppointmentsAsync(
+        DateTime? from = null,
+        DateTime? to = null,
+        int? patientId = null,
+        int skip = 0,
+        int? take = null)
     {
         var parts = new List<string>();
         if (from is not null) parts.Add($"from={Uri.EscapeDataString(from.Value.ToString("O"))}");
         if (to is not null) parts.Add($"to={Uri.EscapeDataString(to.Value.ToString("O"))}");
         if (patientId is not null) parts.Add($"patientId={patientId}");
+        if (skip > 0) parts.Add($"skip={skip}");
+        if (take is not null) parts.Add($"take={take}");
         string qs = parts.Count > 0 ? "?" + string.Join("&", parts) : "";
         return GetAsync<List<AppointmentDto>>($"api/appointments{qs}");
     }
@@ -136,13 +148,21 @@ public class ApiClient
 
     // ---------- Invoices / Sales ----------
 
-    public Task<List<InvoiceDto>> GetInvoicesAsync(int? patientId = null, InvoiceStatus? status = null, DateTime? from = null, DateTime? to = null)
+    public Task<List<InvoiceDto>> GetInvoicesAsync(
+        int? patientId = null,
+        InvoiceStatus? status = null,
+        DateTime? from = null,
+        DateTime? to = null,
+        int skip = 0,
+        int? take = null)
     {
         var parts = new List<string>();
         if (patientId is not null) parts.Add($"patientId={patientId}");
         if (status is not null) parts.Add($"status={status}");
         if (from is not null) parts.Add($"from={Uri.EscapeDataString(from.Value.ToString("O"))}");
         if (to is not null) parts.Add($"to={Uri.EscapeDataString(to.Value.ToString("O"))}");
+        if (skip > 0) parts.Add($"skip={skip}");
+        if (take is not null) parts.Add($"take={take}");
         string qs = parts.Count > 0 ? "?" + string.Join("&", parts) : "";
         return GetAsync<List<InvoiceDto>>($"api/invoices{qs}");
     }

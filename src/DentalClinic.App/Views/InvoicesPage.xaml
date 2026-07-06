@@ -11,7 +11,7 @@
         <Grid ColumnDefinitions="*,Auto">
             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
                 <Label Text="Sales" Style="{StaticResource PageTitle}" />
-                <Label Text="Patient invoices and billing." Style="{StaticResource Muted}" />
+                <Label Text="Patient invoices and billing, starting with the most recent records." Style="{StaticResource Muted}" />
             </VerticalStackLayout>
             <Border x:Name="AddButton" Grid.Column="1" VerticalOptions="Center" StrokeThickness="0"
                     Background="{StaticResource PrimaryBrush}" StrokeShape="RoundRectangle 10" Padding="18,12" controls:CursorBehavior.Cursor="Hand">

@@ -12,9 +12,16 @@ namespace DentalClinic.Api.Controllers;
 [Route("api/appointments")]
 public class AppointmentsController(ClinicDbContext db) : ControllerBase
 {
+    private const int DefaultTake = 200;
+    private const int MaxTake = 500;
+
     [HttpGet]
     public async Task<ActionResult<List<AppointmentDto>>> List(
-        [FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] int? patientId)
+        [FromQuery] DateTime? from,
+        [FromQuery] DateTime? to,
+        [FromQuery] int? patientId,
+        [FromQuery] int skip = 0,
+        [FromQuery] int take = DefaultTake)
     {
         var query = db.Appointments.AsNoTracking();
         if (from is not null) query = query.Where(a => a.Start >= from);
@@ -23,6 +30,8 @@ public class AppointmentsController(ClinicDbContext db) : ControllerBase
 
         return await query
             .OrderBy(a => a.Start)
+            .Skip(Math.Max(skip, 0))
+            .Take(Math.Clamp(take, 1, MaxTake))
             .Select(Projection)
             .ToListAsync();
     }

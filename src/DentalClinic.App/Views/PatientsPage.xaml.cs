@@ -24,7 +24,8 @@ public partial class PatientsPage : ContentPage
     {
         try
         {
-            PatientList.ItemsSource = await _api.SearchPatientsAsync(query);
+            var take = string.IsNullOrWhiteSpace(query) ? 200 : 100;
+            PatientList.ItemsSource = await _api.SearchPatientsAsync(query, take: take);
         }
         catch (ApiException ex)
         {

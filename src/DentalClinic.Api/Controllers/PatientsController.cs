@@ -12,8 +12,11 @@ namespace DentalClinic.Api.Controllers;
 [Route("api/patients")]
 public class PatientsController(ClinicDbContext db) : ControllerBase
 {
+    private const int DefaultSearchTake = 100;
+    private const int MaxTake = 200;
+
     [HttpGet]
-    public async Task<ActionResult<List<PatientDto>>> Search([FromQuery] string? q)
+    public async Task<ActionResult<List<PatientDto>>> Search([FromQuery] string? q, [FromQuery] int skip = 0, [FromQuery] int? take = null)
     {
         var query = db.Patients.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(q))
@@ -25,10 +28,18 @@ public class PatientsController(ClinicDbContext db) : ControllerBase
                 (p.Email ?? "").ToLower().Contains(term));
         }
 
-        return await query
-            .OrderBy(p => p.LastName).ThenBy(p => p.FirstName)
-            .Select(p => ToDto(p))
-            .ToListAsync();
+        query = query.OrderBy(p => p.LastName).ThenBy(p => p.FirstName);
+
+        if (skip > 0)
+            query = query.Skip(skip);
+
+        int? normalizedTake = take is null
+            ? string.IsNullOrWhiteSpace(q) ? null : DefaultSearchTake
+            : Math.Clamp(take.Value, 1, MaxTake);
+        if (normalizedTake is not null)
+            query = query.Take(normalizedTake.Value);
+
+        return await query.Select(Projection).ToListAsync();
     }
 
     [HttpGet("{id:int}")]
@@ -83,7 +94,7 @@ public class PatientsController(ClinicDbContext db) : ControllerBase
         p.InsuranceNumber = dto.InsuranceNumber;
     }
 
-    private static PatientDto ToDto(Patient p) => new()
+    private static readonly System.Linq.Expressions.Expression<Func<Patient, PatientDto>> Projection = p => new PatientDto
     {
         Id = p.Id,
         FirstName = p.FirstName,
@@ -97,4 +108,7 @@ public class PatientsController(ClinicDbContext db) : ControllerBase
         InsuranceProvider = p.InsuranceProvider,
         InsuranceNumber = p.InsuranceNumber
     };
+    private static readonly Func<Patient, PatientDto> ToDtoFunc = Projection.Compile();
+
+    private static PatientDto ToDto(Patient p) => ToDtoFunc(p);
 }

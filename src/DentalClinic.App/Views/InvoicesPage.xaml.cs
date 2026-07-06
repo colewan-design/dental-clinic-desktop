@@ -47,7 +47,7 @@ public partial class InvoicesPage : ContentPage
     {
         try
         {
-            var invoices = await _api.GetInvoicesAsync();
+            var invoices = await _api.GetInvoicesAsync(take: 100);
             List.ItemsSource = invoices.Select(i => new InvoiceRowItem(i)).ToList();
         }
         catch (ApiException ex)

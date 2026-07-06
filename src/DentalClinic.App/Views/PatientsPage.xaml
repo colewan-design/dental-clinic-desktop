@@ -13,7 +13,7 @@
         <Grid ColumnDefinitions="*,Auto">
             <VerticalStackLayout Spacing="2" VerticalOptions="Center">
                 <Label Text="Patients" Style="{StaticResource PageTitle}" />
-                <Label Text="Search records and open a patient's dental chart."
+                <Label Text="Search records and open a patient's dental chart. Type to narrow large result sets."
                        Style="{StaticResource Muted}" />
             </VerticalStackLayout>
             <Border Grid.Column="1" VerticalOptions="Center" StrokeThickness="0"

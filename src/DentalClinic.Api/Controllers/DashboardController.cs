@@ -31,15 +31,13 @@ public class DashboardController(ClinicDbContext db) : ControllerBase
             .Where(p => p.Date >= monthStart)
             .SumAsync(p => (decimal?)p.Amount) ?? 0;
 
-        var invoiceTotals = await db.Invoices
-            .Where(i => i.Status != InvoiceStatus.Cancelled)
-            .Select(i => new
-            {
-                Total = i.LineItems.Sum(l => (decimal?)(l.UnitPrice * l.Quantity)) ?? 0,
-                Paid = i.Payments.Sum(p => (decimal?)p.Amount) ?? 0
-            })
-            .ToListAsync();
-        decimal outstandingBalance = invoiceTotals.Sum(x => x.Total - x.Paid);
+        decimal billedBalance = await db.InvoiceLineItems
+            .Where(l => l.Invoice.Status != InvoiceStatus.Cancelled)
+            .SumAsync(l => (decimal?)(l.UnitPrice * l.Quantity)) ?? 0;
+        decimal paidBalance = await db.Payments
+            .Where(p => p.Invoice.Status != InvoiceStatus.Cancelled)
+            .SumAsync(p => (decimal?)p.Amount) ?? 0;
+        decimal outstandingBalance = billedBalance - paidBalance;
 
         int lowStockCount = await db.StockItems.CountAsync(s => s.QuantityOnHand <= s.ReorderThreshold);
 

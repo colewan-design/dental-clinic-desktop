@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+out/
+.artifacts/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local SQLite dev databases
+*.db
+*.db-shm
+*.db-wal
